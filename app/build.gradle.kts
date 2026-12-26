@@ -2,7 +2,6 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.chaquo.python")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -61,7 +60,8 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.12"
+        // Compatible with Kotlin 1.9.22 (see Android Compose-Kotlin compatibility map)
+        kotlinCompilerExtensionVersion = "1.5.10"
     }
 
     buildFeatures {
@@ -73,10 +73,10 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-        pickFirsts += [
+        pickFirsts += listOf(
             "lib/arm64-v8a/libc++_shared.so",
             "lib/arm64-v8a/libllama.so",
-        ]
+        )
     }
 }
 

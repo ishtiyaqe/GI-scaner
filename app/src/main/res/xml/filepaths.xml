@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="models" path="models/" />
+    <external-cache-path name="external_models" path="models/" />
+    <files-path name="files" path="." />
+</paths>

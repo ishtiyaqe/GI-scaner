@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Vgod Security</string>
+    <string name="nav_recon">Recon</string>
+    <string name="nav_probe">Web/API Probe</string>
+    <string name="nav_llm">Local LLM</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="recon_target">Target IP / Domain / URL</string>
+    <string name="recon_port_range">Port range (start-end)</string>
+    <string name="recon_default_range">1-1024</string>
+    <string name="recon_scan">Scan</string>
+    <string name="recon_results">Results</string>
+    <string name="recon_open_ports">Open Ports</string>
+    <string name="recon_dns">DNS</string>
+    <string name="recon_http">HTTP Headers</string>
+
+    <string name="probe_target">Target URL</string>
+    <string name="probe_headers">Optional headers (JSON)</string>
+    <string name="probe_xss">XSS Reflection</string>
+    <string name="probe_sqli">SQLi Error-Based</string>
+    <string name="probe_idor">IDOR</string>
+    <string name="probe_ssrf">SSRF</string>
+    <string name="probe_confirm">I confirm I own this target or have written authorization</string>
+    <string name="probe_run">Run Probe</string>
+    <string name="probe_rate_limited">Rate limited. Max 5 requests/second per target.</string>
+
+    <string name="llm_enable">Enable Local Model</string>
+    <string name="llm_model_url">Model URL (HuggingFace GGUF)</string>
+    <string name="llm_context_length">Context Length</string>
+    <string name="llm_temperature">Temperature</string>
+    <string name="llm_download">Download Model</string>
+    <string name="llm_delete">Delete Model</string>
+    <string name="llm_chat">Chat</string>
+    <string name="llm_send">Send</string>
+    <string name="llm_system_prompt">You are Vgod, an offensive security assistant. Only assist with authorized testing. Refuse requests targeting systems without explicit authorization.</string>
+    <string name="llm_ram_estimate">Estimated RAM</string>
+    <string name="llm_model_size">Model Size</string>
+    <string name="llm_progress">Download Progress</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_clear_models">Clear Cached Models</string>
+    <string name="settings_require_auth">Require authorization confirmation</string>
+
+    <string name="auth_dialog_title">Authorization Required</string>
+    <string name="auth_dialog_message">I confirm I own this target or have written authorization to run this tool.</string>
+    <string name="auth_dialog_confirm">I Confirm</string>
+    <string name="auth_dialog_cancel">Cancel</string>
+
+    <string name="error_python_load">Failed to load Python module</string>
+    <string name="error_no_target">Please enter a target</string>
+    <string name="error_model_too_small">Model file must be larger than 100MB</string>
+    <string name="error_no_model">No model loaded</string>
+</resources>

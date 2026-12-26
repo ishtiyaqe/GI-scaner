@@ -9,44 +9,46 @@ android {
     compileSdk = 34
 
     defaultConfig {
+        applicationId = "com.vgodsecurity"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
         ndk {
-            abiFilters += "arm64-v8a"
+            abiFilters += listOf("arm64-v8a")
         }
     }
 
     signingConfigs {
-        release {
-            val keystorePath = System.getenv("KEYSTORE_PATH") ?: ""
-            val keystorePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
-            val keyAlias = System.getenv("KEY_ALIAS") ?: ""
-            val keyPassword = System.getenv("KEY_PASSWORD") ?: ""
+        create("release") {
+            val ksPath = System.getenv("KEYSTORE_PATH") ?: ""
+            val ksPassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
+            val ksAlias = System.getenv("KEY_ALIAS") ?: ""
+            val ksKeyPassword = System.getenv("KEY_PASSWORD") ?: ""
 
-            if (keystorePath.isNotEmpty() && keystorePassword.isNotEmpty()
-                && keyAlias.isNotEmpty() && keyPassword.isNotEmpty()) {
-                storeFile = java.io.File(keystorePath)
-                storePassword = keystorePassword
-                keyAlias = keyAlias
-                keyPassword = keyPassword
+            if (ksPath.isNotEmpty() && ksPassword.isNotEmpty()
+                && ksAlias.isNotEmpty() && ksKeyPassword.isNotEmpty()
+            ) {
+                storeFile = file(ksPath)
+                storePassword = ksPassword
+                keyAlias = ksAlias
+                keyPassword = ksKeyPassword
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.release
-            minifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
         debug {
-            signingConfig = signingConfigs.debug
+            // default debug signing
         }
     }
 
@@ -60,7 +62,7 @@ android {
     }
 
     composeOptions {
-        // Compatible with Kotlin 1.9.22 (see Android Compose-Kotlin compatibility map)
+        // Compatible with Kotlin 1.9.22
         kotlinCompilerExtensionVersion = "1.5.10"
     }
 
@@ -69,22 +71,22 @@ android {
         buildConfig = true
     }
 
-    packagingOptions {
+    packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-        pickFirsts += listOf(
-            "lib/arm64-v8a/libc++_shared.so",
-            "lib/arm64-v8a/libllama.so",
-        )
+        jniLibs {
+            pickFirsts += listOf(
+                "lib/arm64-v8a/libc++_shared.so",
+                "lib/arm64-v8a/libllama.so",
+            )
+        }
     }
 }
 
 chaquopy {
-    python {
-        version = "3.11"
-    }
     defaultConfig {
+        version = "3.11"
         pip {
             install("requests")
             install("dnspython")

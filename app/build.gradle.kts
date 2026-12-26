@@ -62,7 +62,6 @@ android {
     }
 
     composeOptions {
-        // Compatible with Kotlin 1.9.22
         kotlinCompilerExtensionVersion = "1.5.10"
     }
 
@@ -98,6 +97,11 @@ configurations.all {
     resolutionStrategy {
         force("androidx.core:core:1.13.1")
         force("androidx.core:core-ktx:1.13.1")
+        // Keep Kotlin stdlib on the same major as the compiler (1.9.22)
+        force("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
+        force("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22")
+        force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22")
+        force("org.jetbrains.kotlin:kotlin-stdlib-common:1.9.22")
     }
 }
 
